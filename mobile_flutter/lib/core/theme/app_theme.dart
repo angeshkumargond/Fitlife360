@@ -31,7 +31,7 @@ class AppTheme {
         bodyColor: AppColors.primaryText,
         displayColor: AppColors.primaryText,
       ),
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: AppColors.secondaryBg,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -89,7 +89,7 @@ class AppTheme {
         bodyColor: AppColors.primaryBg,
         displayColor: AppColors.primaryBg,
       ),
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: Colors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(

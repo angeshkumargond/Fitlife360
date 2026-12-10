@@ -37,7 +37,9 @@ class HomeScreen extends ConsumerWidget {
                   radius: 22,
                   backgroundColor: AppColors.primaryAccent,
                   child: Text(
-                    (state.user?.fullName ?? 'F').substring(0, 1).toUpperCase(),
+                    (state.user?.fullName.trim().isNotEmpty ?? false)
+                        ? state.user!.fullName.trim().substring(0, 1).toUpperCase()
+                        : 'F',
                     style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
                   ),
                 ),
