@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../domain/models/fitness_models.dart';
 import '../../presentation/screens/active_workout_screen.dart';
