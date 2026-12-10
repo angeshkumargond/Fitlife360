@@ -59,7 +59,19 @@ jobs:
 
       - name: Run Flutter static analysis
         working-directory: mobile_flutter
-        run: flutter analyze --no-fatal-infos
+        run: |
+          set +e
+          flutter analyze --no-fatal-infos > /tmp/analyze.txt 2>&1
+          EXIT_CODE=$?
+          cat /tmp/analyze.txt
+          if [ $EXIT_CODE -ne 0 ]; then
+            while IFS= read -r line; do
+              if [ -n "$line" ]; then
+                echo "::error::$line"
+              fi
+            done < /tmp/analyze.txt
+          fi
+          exit $EXIT_CODE
 
       - name: Run Flutter unit tests
         working-directory: mobile_flutter
